@@ -1,0 +1,18 @@
+[
+  {
+    "title": "standard user reaches the product list",
+    "username": "standard_user",
+    "expectedError": null
+  },
+  {
+    "title": "locked-out user sees the locked-out error",
+    "username": "locked_out_user",
+    "expectedError": "Epic sadface: Sorry, this user has been locked out."
+  },
+  {
+    "title": "wrong password sees the invalid-credentials error",
+    "username": "standard_user",
+    "password": "wrong_password",
+    "expectedError": "Epic sadface: Username and password do not match any user in this service"
+  }
+]
