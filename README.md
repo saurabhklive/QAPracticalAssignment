@@ -34,6 +34,7 @@ npm run test:unit
 | --- | --- |
 | `npm test` | Runs both parts |
 | `npm run test:headed` | Runs the UI tests in a visible browser, one at a time |
+| `npm run test:slowmo` | Runs the UI tests in a visible browser with a 3-second pause after each action |
 | `npm run test:firefox` / `npm run test:webkit` | Runs the UI tests in another browser (install it first with `npx playwright install firefox` or `webkit`) |
 | `npm run test:slow-user:repeat` | Runs the slow-user test 10 times in a row |
 | `npm run compare -- a.csv b.csv id --json` | Compares any two CSV files by any key column; `--json` prints the raw result |
@@ -50,6 +51,7 @@ Tests contain no URLs, browser names or passwords. They read settings from
 | `BASE_URL` | `https://www.saucedemo.com` | Application under test |
 | `BROWSER` | `chromium` | `chromium`, `firefox` or `webkit` |
 | `HEADED` | unset | `1` opens a visible browser |
+| `SLOW_MO_MS` | unset | Pause in milliseconds after each browser action, for watching a run |
 | `SAUCE_PASSWORD` | `secret_sauce` | The public practice password shown on the login page |
 | `SLOW_USER_TIMEOUT_MS` | `20000` | Maximum wait for `performance_glitch_user` |
 
@@ -163,6 +165,8 @@ report shows exactly what was in each file.
 - **Numbers:** a value counts as a number if it is plain decimal notation (`1500`, `1500.00`, `-3`, `.5`),
   after trimming spaces. Values such as `1,500`, `$1500` or `1e3` are compared as text. If only one
   side is numeric, both are compared as text.
+- **Very long numbers:** numbers with more than about 15 digits can lose precision, so two long values
+  that differ only in the last digits may count as equal. The sample data is not affected.
 - **Keys:** keys are trimmed but case-sensitive (`P1001` and `p1001` are different keys), because they
   are identifiers rather than free text. A row with an empty key is an error.
 - **Duplicate keys:** checked after trimming. The error is a `DuplicateKeyError` whose message names the
@@ -193,8 +197,11 @@ report shows exactly what was in each file.
 I used **Claude Code** (Anthropic) as a coding assistant, to:
 
 - scaffold the project setup (Playwright config, ESLint, tsconfig, CI workflow),
-- draft page objects and tests, which I then ran, reviewed and adjusted,
-- suggest edge cases for the Part 2 unit tests,
+- draft page objects and tests,
+- help write the Part 2 code (`csvLoader`, `compareRecords`, `formatReport`) and its unit tests,
+- add the slow-motion (`SLOW_MO_MS`) and full-screen settings for watching a run,
+- check the finished project against the brief, including breaking behaviour on purpose to confirm the tests fail,
+- explain the code to me step by step, so that I can walk through it and change it,
 - draft and proofread this README.
 
-I designed the structure, checked every test against the live site, and can explain and change any part of the code.
+I ran tests on my own machine and went through the code with the assistant's explanations.
