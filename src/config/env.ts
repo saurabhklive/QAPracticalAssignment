@@ -27,6 +27,8 @@ export const env = {
   baseUrl: process.env.BASE_URL ?? 'https://www.saucedemo.com',
   browser: readBrowser(process.env.BROWSER),
   headed: process.env.HEADED === '1',
+  // Pause after each browser action, for watching a run. 0 = full speed.
+  slowMoMs: readPositiveInt('SLOW_MO_MS', 0),
   // Public practice password, printed on the SauceDemo login page.
   password: process.env.SAUCE_PASSWORD ?? 'secret_sauce',
   // performance_glitch_user takes ~5 s to log in; this is an upper bound, not a sleep.

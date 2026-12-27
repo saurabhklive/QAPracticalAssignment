@@ -2,6 +2,8 @@ import { defineConfig } from '@playwright/test';
 import { env } from './src/config/env';
 
 const isCI = !!process.env.CI;
+// Visible Chromium runs fill the screen; headless runs keep Playwright's fixed default size.
+const maximised = env.headed && env.browser === 'chromium';
 
 export default defineConfig({
   fullyParallel: true,
@@ -20,6 +22,11 @@ export default defineConfig({
         browserName: env.browser,
         baseURL: env.baseUrl,
         headless: !env.headed,
+        launchOptions: {
+          slowMo: env.slowMoMs,
+          args: maximised ? ['--start-maximized'] : [],
+        },
+        ...(maximised && { viewport: null }),
         // SauceDemo ships stable `data-test` attributes; getByTestId() targets them.
         testIdAttribute: 'data-test',
         screenshot: 'only-on-failure',
